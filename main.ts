@@ -1,12 +1,16 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import fs from "node:fs";
 
-const line =
+const review =
   "★☆☆☆☆ Got sat on through a 2 a.m. 'limited-edition' impulse buy, then emptied for a gym app he hasn't opened since spring. I'm not a wallet, I'm a crime scene with card slots.";
+const limit = 199;
 
-if (line.length < 1 || line.length > 199 || line.includes("\n")) {
-  throw new Error(`line must be 1-199 chars on one line, got ${line.length}`);
+if (review.length > limit) {
+  throw new Error(`review is ${review.length} chars, limit is ${limit}`);
+}
+if (review.includes("\n")) {
+  throw new Error("review must stay on one line");
 }
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", line);
-console.log(`entry (${line.length} chars): ${line}`);
+fs.mkdirSync("/output", { recursive: true });
+fs.writeFileSync("/output/entry.txt", review, "utf8");
+process.stdout.write(`wallet review (${review.length}/${limit}): ${review}\n`);
